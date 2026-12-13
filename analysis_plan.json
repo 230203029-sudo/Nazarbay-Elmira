@@ -1,0 +1,39 @@
+{
+  "recorded_date": "2026-12-13",
+  "status": "Defined after source/schema feasibility checks, before full-year comparative analysis. This is an analysis plan, not an externally registered preregistration.",
+  "company": "KOREM JSC",
+  "market": "Centralized electricity auctions for energy-producing organizations (torgNameId=4)",
+  "period": ["2025-01-01", "2025-12-31"],
+  "unit_of_observation": "One portal-labelled delivery hour in one trading zone",
+  "bottleneck": "Matching hourly purchase demand to available eligible offers within each trading zone at auction clearing",
+  "target": "uncovered_share = (demand - deal) / demand; not a measure of power outages",
+  "possible_causes": [
+    "Insufficient accessible generation or transfer capacity in a trading zone",
+    "Within-day timing mismatch between the demand profile and available offers",
+    "Commercial/eligibility or network constraints preventing offers from matching demand even when aggregate supply is sufficient",
+    "Missing, provisional or inconsistent source records creating an apparent rather than real clearing gap"
+  ],
+  "hypotheses": [
+    {
+      "id": "A",
+      "null": "The mean weekly uncovered-demand share is equal in West and North-South.",
+      "alternative": "The mean weekly uncovered-demand share differs between West and North-South.",
+      "expected_direction": "West higher, motivated by public evidence of system separation; this prediction may fail.",
+      "comparison": "West minus North-South; paired complete calendar weeks; ratio of summed uncovered volume to summed demand within each zone-week."
+    },
+    {
+      "id": "B",
+      "null": "In West, the mean weekly uncovered-demand share is equal in evening hours (18-21) and overnight hours (00-05).",
+      "alternative": "In West, the mean weekly uncovered-demand share differs between evening and overnight hours.",
+      "expected_direction": "Evening higher, a scheduling hypothesis rather than a fact about realized peak demand.",
+      "comparison": "Evening minus overnight; paired complete calendar weeks; ratio of summed uncovered volume to summed demand in each time band."
+    }
+  ],
+  "primary_inference": "Intercept-only OLS on paired weekly differences with Newey-West HAC standard errors, Bartlett kernel, 4 weekly lags, small-sample correction and t reference. Report ordinary paired t-tests as a classroom comparison.",
+  "alpha": 0.05,
+  "multiplicity": "Holm correction across the two primary p-values",
+  "intervals": "95% marginal HAC confidence intervals; not simultaneous intervals",
+  "robustness": "HAC lag 2 and lag 8, reported for both hypotheses regardless of significance; descriptive year/month/hour plots are exploratory",
+  "cleaning": "No synthetic observations or invented missing values. Preserve originals. Remove exact duplicates only, fail on conflicting zone-hour keys. Validate nonnegative values and deal <= demand and supply with rounding tolerance. Keep valid outliers. Retain absent prices as missing. Inferential weeks must contain all expected source hours in both zones; report exclusions.",
+  "interpretation": "Observational comparisons identify where to investigate. They do not establish a causal effect of network isolation, outages or a successful intervention. Market coverage excludes other procurement channels, miner auctions and the balancing market."
+}
