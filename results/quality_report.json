@@ -1,0 +1,57 @@
+{
+  "raw_rows": 17520,
+  "exact_duplicates_removed": 0,
+  "clean_rows": 17520,
+  "clean_columns": 20,
+  "missing_by_column": {
+    "datetime": 0,
+    "date": 0,
+    "zone": 0,
+    "market": 0,
+    "hour": 0,
+    "month": 0,
+    "week_start": 0,
+    "day_type": 0,
+    "time_band": 0,
+    "demand_mwh": 0,
+    "supply_mwh": 0,
+    "traded_mwh": 0,
+    "weighted_price_kzt_kwh": 0,
+    "uncovered_mwh": 0,
+    "uncovered_share": 0,
+    "offered_supply_gap_mwh": 0,
+    "matching_gap_mwh": 0,
+    "unmatched_supply_mwh": 0,
+    "supply_cover_ratio": 0,
+    "has_uncovered": 0
+  },
+  "outlier_flags_retained": {
+    "North-South": {
+      "demand_mwh": 0,
+      "supply_mwh": 0,
+      "traded_mwh": 29,
+      "weighted_price_kzt_kwh": 325
+    },
+    "West": {
+      "demand_mwh": 0,
+      "supply_mwh": 0,
+      "traded_mwh": 19,
+      "weighted_price_kzt_kwh": 0
+    }
+  },
+  "grid": "8760 source hours in each of two zones; no missing zone-hours",
+  "units": "1 thousand kWh = 1 MWh, so volumes keep the original numeric values",
+  "personal_data": "No person-level records or identifiers are present",
+  "inference_sample": {
+    "complete_weeks": 51,
+    "first_week": "2025-01-06",
+    "last_week": "2025-12-22",
+    "test_zone_hours": 17136,
+    "descriptive_only_zone_hours": 384,
+    "excluded_week_starts": [
+      "2024-12-30",
+      "2025-12-29"
+    ]
+  },
+  "source_checks": 14
+}

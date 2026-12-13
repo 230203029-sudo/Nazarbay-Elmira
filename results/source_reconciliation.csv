@@ -1,0 +1,15 @@
+zone,check,calculated,source,absolute_difference
+North-South,Annual demand,31333917.662,31333917.662,0.0
+North-South,Annual supply,32955357.317,32955357.317,0.0
+North-South,Annual deal,28688904.568,28688904.568,0.0
+North-South,Maximum daily demand difference,4.3655745685100555e-11,0.0,4.3655745685100555e-11
+North-South,Maximum daily supply difference,5.820766091346741e-11,0.0,5.820766091346741e-11
+North-South,Maximum daily deal difference,2.9103830456733704e-11,0.0,2.9103830456733704e-11
+North-South,Uncovered metric vs portal hour-profile,1.9208528101444244e-09,0.0,1.9208528101444244e-09
+West,Annual demand,4156065.951,4156065.951,0.0
+West,Annual supply,4040068.7729999996,4040068.773,4.656612873077393e-10
+West,Annual deal,3653212.761,3653212.761,0.0
+West,Maximum daily demand difference,3.637978807091713e-12,0.0,3.637978807091713e-12
+West,Maximum daily supply difference,7.275957614183426e-12,0.0,7.275957614183426e-12
+West,Maximum daily deal difference,5.4569682106375694e-12,0.0,5.4569682106375694e-12
+West,Uncovered metric vs portal hour-profile,2.1827872842550278e-10,0.0,2.1827872842550278e-10
