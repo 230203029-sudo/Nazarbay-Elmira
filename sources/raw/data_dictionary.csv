@@ -1,0 +1,35 @@
+file,column,meaning,type,unit,allowed_range,missing_value_code,origin
+data_clean.csv,datetime,Portal-labelled delivery timestamp; no timezone offset supplied,datetime,source hour,2025-01-01 00:00 to 2025-12-31 23:00,none allowed,source dt
+data_clean.csv,date,Calendar date of delivery hour,date,day,2025-01-01 to 2025-12-31,none allowed,date(datetime)
+data_clean.csv,zone,Trading zone,category,none,North-South; West,none allowed,portal zone_id mapping
+data_clean.csv,market,Selected centralized-trading product,category,none,CT for EPO,none allowed,portal market_id=4
+data_clean.csv,hour,Hour label retained from source,integer,hour,0 to 23,none allowed,hour(datetime)
+data_clean.csv,month,Calendar month,integer,month,1 to 12,none allowed,month(datetime)
+data_clean.csv,week_start,Monday starting the source calendar week,date,day,2024-12-30 to 2025-12-29,none allowed,date minus day-of-week
+data_clean.csv,day_type,Calendar weekday/weekend; not a public-holiday classification,category,none,Weekday; Weekend,none allowed,Saturday/Sunday vs Monday-Friday
+data_clean.csv,time_band,Prespecified clock-hour band,category,none,Overnight (0-5); Evening (18-21); Other,none allowed,source hour; evening is not an observed-peak label
+data_clean.csv,demand_mwh,Demand/quota submitted to this auction segment,number,MWh,>0,none allowed,source demand; 1000 kWh equals 1 MWh
+data_clean.csv,supply_mwh,Aggregate offered supply in the auction segment,number,MWh,>=0,none allowed,source supply; 1000 kWh equals 1 MWh
+data_clean.csv,traded_mwh,Concluded deal volume,number,MWh,"0 to min(demand_mwh,supply_mwh)",none allowed,source deal
+data_clean.csv,weighted_price_kzt_kwh,Volume-weighted concluded-deal price,number,KZT/kWh,>=0,empty cell if source unavailable; none in snapshot,source weighted-prices price
+data_clean.csv,uncovered_mwh,Demand not covered by concluded deals in this segment,number,MWh,0 to demand_mwh,none allowed,"max(demand_mwh-traded_mwh,0)"
+data_clean.csv,uncovered_share,Primary target: uncovered volume divided by auction demand,number,fraction,0 to 1,none allowed (demand positive),uncovered_mwh/demand_mwh
+data_clean.csv,offered_supply_gap_mwh,Arithmetic component from demand above aggregate offered supply,number,MWh,0 to uncovered_mwh,none allowed,"max(demand_mwh-supply_mwh,0)"
+data_clean.csv,matching_gap_mwh,Additional unmatched volume; not proof of algorithm failure,number,MWh,0 to uncovered_mwh,none allowed,uncovered_mwh-offered_supply_gap_mwh
+data_clean.csv,unmatched_supply_mwh,Offered supply not converted to concluded deals,number,MWh,0 to supply_mwh,none allowed,"max(supply_mwh-traded_mwh,0)"
+data_clean.csv,supply_cover_ratio,Offered supply divided by submitted demand,number,ratio,>=0; may exceed 1,none allowed,supply_mwh/demand_mwh
+data_clean.csv,has_uncovered,Whether uncovered demand exceeds rounding tolerance,category,none,Yes; No,none allowed,uncovered_mwh > 0.000001 MWh
+data_raw.csv,dt,Portal-labelled delivery timestamp; no timezone offset supplied,datetime,source hour,2025-01-01 00:00 to 2025-12-31 23:00,none allowed,Untransformed public API field or product/zone label
+data_raw.csv,zone,Trading zone,category,none,North-South; West,none allowed,Untransformed public API field or product/zone label
+data_raw.csv,market,Selected centralized-trading product,category,none,CT for EPO,none allowed,Untransformed public API field or product/zone label
+data_raw.csv,demand,Demand/quota submitted to this auction segment,number,thousand kWh,>0,none allowed,Untransformed public API field or product/zone label
+data_raw.csv,supply,Aggregate offered supply in the auction segment,number,thousand kWh,>=0,none allowed,Untransformed public API field or product/zone label
+data_raw.csv,deal,Concluded deal volume,number,thousand kWh,"0 to min(demand_mwh,supply_mwh)",none allowed,Untransformed public API field or product/zone label
+data_raw.csv,price,Volume-weighted concluded-deal price,number,KZT/kWh,>=0,empty cell if source unavailable; none in snapshot,Untransformed public API field or product/zone label
+data_raw.csv,zone_id,Portal zone identifier,integer,none,1=North-South; 2=West,none allowed,Acquisition metadata
+data_raw.csv,market_id,Portal trading-product identifier,integer,none,4=CT for EPO,none allowed,Acquisition metadata
+data_raw.csv,volume_unit,Unit label from portal,category,none,thousand kWh,none allowed,Acquisition metadata
+data_raw.csv,price_unit,Unit label from portal,category,none,KZT per kWh,none allowed,Acquisition metadata
+data_raw.csv,download_date,Snapshot access date,date,day,2026-12-13,none allowed,Acquisition metadata
+data_raw.csv,volume_source_file,"Original volume JSON path, linked to source_manifest.csv",text,none,existing sources/raw/*.json path,none allowed,Acquisition metadata
+data_raw.csv,price_source_file,"Original price JSON path, linked to source_manifest.csv",text,none,existing sources/raw/*.json path,none allowed,Acquisition metadata

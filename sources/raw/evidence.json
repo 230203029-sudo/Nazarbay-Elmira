@@ -1,0 +1,37 @@
+[
+  {
+    "id": "S1",
+    "title": "KOREM information portal",
+    "url": "https://portal.korem.kz/",
+    "accessed": "2026-12-13",
+    "role": "Primary data: hourly demand, supply and deals for CT for EPO, 2025. Uncovered demand is validated against the portal endpoint."
+  },
+  {
+    "id": "S2",
+    "title": "KEGOC: 2024 results and 2025 priorities",
+    "url": "https://www.kegoc.kz/ru/press-center/press-releases/165502/",
+    "accessed": "2026-12-13",
+    "role": "System-operator context: demand/generation gap, import support and planned West interconnection. Does not measure auction gaps."
+  },
+  {
+    "id": "S3",
+    "title": "KEGOC: operating results for nine months of 2024",
+    "url": "https://www.kegoc.kz/ru/press-center/press-releases/164829/",
+    "accessed": "2026-12-13",
+    "role": "System-operator context: outages/repairs and balancing imports create operational and cost pressure. Does not establish KOREM-specific causality."
+  },
+  {
+    "id": "S4",
+    "title": "KOREM: launch of the public analytical portal, 3 August 2026",
+    "url": "https://www.korem.kz/ru/news/novosti/6177",
+    "accessed": "2026-12-13",
+    "role": "Confirms the official source, hourly data and historical centralized-trading coverage from July 2023."
+  },
+  {
+    "id": "S5",
+    "title": "Competition Agency: electricity capacity market review, June 2025",
+    "url": "https://www.gov.kz/org/zk/documents/details/886590?lang=ru",
+    "accessed": "2026-12-13",
+    "role": "Institutional context on zonal market boundaries, transfer constraints and concentration. Capacity market evidence, not the energy-auction dataset."
+  }
+]
