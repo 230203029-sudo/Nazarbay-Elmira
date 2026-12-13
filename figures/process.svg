@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="145" viewBox="0 0 1000 145">
+<rect width="1000" height="145" fill="white"/>
+<rect x="10" y="25" width="178" height="60" rx="6" fill="#eef3f6" stroke="#336B87" stroke-width="2"/>
+<text x="99" y="60" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#243445">Purchase demand</text>
+<path d="M190,55 h15 m-5,-4 l5,4 -5,4" fill="none" stroke="#607080" stroke-width="2"/>
+<rect x="208" y="25" width="178" height="60" rx="6" fill="#eef3f6" stroke="#336B87" stroke-width="2"/>
+<text x="297" y="60" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#243445">Generator offers</text>
+<path d="M388,55 h15 m-5,-4 l5,4 -5,4" fill="none" stroke="#607080" stroke-width="2"/>
+<rect x="406" y="25" width="178" height="60" rx="6" fill="#fff0e7" stroke="#B66A3C" stroke-width="2"/>
+<text x="495" y="60" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#243445">Zonal hourly clearing</text>
+<path d="M586,55 h15 m-5,-4 l5,4 -5,4" fill="none" stroke="#607080" stroke-width="2"/>
+<rect x="604" y="25" width="178" height="60" rx="6" fill="#eef3f6" stroke="#336B87" stroke-width="2"/>
+<text x="693" y="60" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#243445">Concluded contracts</text>
+<path d="M784,55 h15 m-5,-4 l5,4 -5,4" fill="none" stroke="#607080" stroke-width="2"/>
+<rect x="802" y="25" width="178" height="60" rx="6" fill="#eef3f6" stroke="#336B87" stroke-width="2"/>
+<text x="891" y="60" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#243445">Delivery &amp; balancing</text>
+<text x="495" y="115" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#9a4b22">Bottleneck under study: demand not matched to eligible offers</text></svg>
